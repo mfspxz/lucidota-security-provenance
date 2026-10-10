@@ -8,4 +8,6 @@ description = "sec-006: provenance chain — every artifact traced on a hash-cha
 blake3 = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+organelle-host = { path = "../../organelles/crates/organelle-host" }
+organelle-manifest = { path = "../../organelles/crates/organelle-manifest" }
 thiserror = "1"

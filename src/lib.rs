@@ -5,6 +5,8 @@
 //! `verify()` replays the chain; any edit, deletion, or reorder is detected.
 //! Events carry artifact hashes (BLAKE3 of content), not content.
 
+
+mod organelle;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
