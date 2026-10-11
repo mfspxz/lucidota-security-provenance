@@ -98,3 +98,16 @@ None. No standing findings.
 
 ## Re-attack wave, lane 2 (2026-10-10)
 Mutated re-attack (redteam/tests/reattack_wave2.rs): A10 forgery HELD — artifact_id rewrite (event 0), signature-byte flip, event reorder all rejected; control verifies.
+
+## BRUTAL-AUDIT ROLLOUT ROUND 3 — LANE 6 (2026-10-10)
+
+**Scope:** CallOk migration for the 6 security crates round 2 deliberately left
+for their owners (in-flight WIP).
+
+**This repo:**
+- Commit(s): ecca327
+- Tests: 15/15
+- Change: CallOk API: X[".."] => X.output[".."], X.as_array() => X.output.as_array() (5 sites, test-only).
+- Method: mechanical, test-only, zero behavior change. Selective staging;
+  the other lane's WIP (Cargo.toml, lib.rs chain code, organelles, examples/)
+  left unstaged and untouched.
