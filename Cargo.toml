@@ -2,10 +2,12 @@
 name = "provenance"
 version = "0.1.0"
 edition = "2021"
-description = "sec-006: provenance chain — every artifact traced on a hash-chained, signed-event ledger"
+description = "sec-006: provenance chain — every artifact traced on a hash-chained ledger; each event Ed25519-signed by the chain key"
 
 [dependencies]
 blake3 = "1"
+ed25519-dalek = "2"
+zeroize = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 organelle-host = { path = "../../organelles/crates/organelle-host" }

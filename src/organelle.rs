@@ -152,7 +152,8 @@ impl Organelle for Provenance {
                     .chain
                     .lock()
                     .map_err(|_| OrganelleError::failed("chain lock poisoned"))?;
-                let hash = chain.record(&actor, &kind, &artifact_id, &artifact_hash, &inputs);
+                let hash = chain.record(&actor, &kind, &artifact_id, &artifact_hash, &inputs)
+                    .map_err(|e| OrganelleError::failed(&e.to_string()))?;
                 let seq = chain.events().len() as u64 - 1;
                 Ok(serde_json::json!({"hash": hash, "seq": seq}))
             }
