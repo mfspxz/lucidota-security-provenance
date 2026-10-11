@@ -237,21 +237,21 @@ mod tests {
                     "artifact_id": "a2", "artifact_hash": "cafef00d", "inputs": ["a1"]}),
             )
             .expect("record a2");
-        assert_ne!(h1["hash"], h2["hash"]);
-        assert_eq!(h2["seq"], 1);
+        assert_ne!(h1.output["hash"], h2.output["hash"]);
+        assert_eq!(h2.output["seq"], 1);
 
         // lineage of a2 walks back to a1
         let lin = host
             .call(&ctx, "pv", "lineage", serde_json::json!({"artifact_id": "a2"}))
             .expect("lineage");
-        assert_eq!(lin.as_array().unwrap().len(), 2);
+        assert_eq!(lin.output.as_array().unwrap().len(), 2);
 
         // chain verifies
         let v = host
             .call(&ctx, "pv", "verify", serde_json::json!({}))
             .expect("verify");
-        assert_eq!(v["ok"], true);
-        assert_eq!(v["events"], 2);
+        assert_eq!(v.output["ok"], true);
+        assert_eq!(v.output["events"], 2);
 
         // untraced artifact -> clean failure
         assert!(host
